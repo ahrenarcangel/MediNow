@@ -1,0 +1,20 @@
+{
+  "files": [
+    "actions.h",
+    "fonts.h",
+    "images.c",
+    "images.h",
+    "screens.c",
+    "screens.h",
+    "structs.h",
+    "styles.c",
+    "styles.h",
+    "ui.c",
+    "ui.h",
+    "ui_font_inter_extra_bold.c",
+    "ui_font_sf_pro_display_black_48.c",
+    "ui_font_sf_pro_rounded_14.c",
+    "ui_font_sf_pro_rounded_semi_bold_144.c",
+    "vars.h"
+  ]
+}
