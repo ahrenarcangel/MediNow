@@ -7,6 +7,10 @@
 extern "C" {
 #endif
 
+// Style: StartBtnStyle
+void add_style_start_btn_style(lv_obj_t *obj);
+void remove_style_start_btn_style(lv_obj_t *obj);
+
 #ifdef __cplusplus
 }
 #endif

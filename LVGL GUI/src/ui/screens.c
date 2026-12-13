@@ -26,59 +26,71 @@ void create_screen_intro() {
     lv_obj_t *obj = lv_obj_create(0);
     objects.intro = obj;
     lv_obj_set_pos(obj, 0, 0);
-    lv_obj_set_size(obj, 800, 480);
+    lv_obj_set_size(obj, 1024, 600);
     {
         lv_obj_t *parent_obj = obj;
         {
-            // Background
+            // Background_2
             lv_obj_t *obj = lv_image_create(parent_obj);
-            objects.background = obj;
+            objects.background_2 = obj;
             lv_obj_set_pos(obj, -1, 0);
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-            lv_image_set_src(obj, &img_bluewhitegrainy);
-            lv_image_set_scale(obj, 190);
+            lv_image_set_src(obj, &img_bg);
+            lv_image_set_scale(obj, 230);
             lv_image_set_rotation(obj, 900);
-            lv_obj_set_style_height(obj, 480, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_width(obj, 800, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_height(obj, 600, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_width(obj, 1024, LV_PART_MAIN | LV_STATE_DEFAULT);
         }
         {
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.obj0 = obj;
-            lv_obj_set_pos(obj, 97, 144);
+            lv_obj_set_pos(obj, 207, 219);
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
             lv_obj_set_style_text_font(obj, &ui_font_sf_pro_rounded_semi_bold_144, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_text_opa(obj, 50, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_text_opa(obj, 30, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_color(obj, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_label_set_text_static(obj, "MediNow");
         }
         {
             lv_obj_t *obj = lv_label_create(parent_obj);
             objects.obj1 = obj;
-            lv_obj_set_pos(obj, 95, 141);
+            lv_obj_set_pos(obj, 207, 211);
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
             lv_obj_set_style_text_font(obj, &ui_font_sf_pro_rounded_semi_bold_144, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_opa(obj, 255, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(obj, lv_color_lighten(lv_color_hex(0x56a7e7), 64), LV_PART_MAIN | LV_STATE_HOVERED);
             lv_label_set_text(obj, "MediNow");
         }
         {
             lv_obj_t *obj = lv_button_create(parent_obj);
             objects.obj2 = obj;
-            lv_obj_set_pos(obj, 350, 270);
+            lv_obj_set_pos(obj, 462, 340);
             lv_obj_set_size(obj, 100, 50);
             lv_obj_set_style_bg_color(obj, lv_color_lighten(lv_color_hex(0x56a7e7), 64), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_width(obj, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_side(obj, LV_BORDER_SIDE_FULL, LV_PART_MAIN | LV_STATE_DEFAULT);
             lv_obj_set_style_border_opa(obj, 222, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_shadow_width(obj, 2, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_shadow_ofs_y(obj, 5, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_shadow_color(obj, lv_color_hex(0x000000), LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_shadow_opa(obj, 30, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_bg_color(obj, lv_color_lighten(lv_color_hex(0xd4ecff), 64), LV_PART_MAIN | LV_STATE_HOVERED);
             {
                 lv_obj_t *parent_obj = obj;
                 {
                     lv_obj_t *obj = lv_label_create(parent_obj);
+                    objects.obj3 = obj;
                     lv_obj_set_pos(obj, 0, 0);
                     lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
                     lv_obj_set_style_align(obj, LV_ALIGN_CENTER, LV_PART_MAIN | LV_STATE_DEFAULT);
                     lv_obj_set_style_text_font(obj, &lv_font_montserrat_14, LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_color(obj, lv_color_hex(0xffffff), LV_PART_MAIN | LV_STATE_DEFAULT);
+                    lv_obj_set_style_text_color(obj, lv_color_darken(lv_color_hex(0x56a7e7), 64), LV_PART_MAIN | LV_STATE_HOVERED);
+                    lv_obj_set_style_text_opa(obj, 255, LV_PART_MAIN | LV_STATE_HOVERED);
+                    lv_obj_set_style_text_font(obj, &lv_font_montserrat_14, LV_PART_MAIN | LV_STATE_HOVERED);
+                    lv_obj_set_style_text_color(obj, lv_color_darken(lv_color_hex(0x56a7e7), 64), LV_PART_MAIN | LV_STATE_FOCUSED);
                     lv_label_set_text_static(obj, "START");
                 }
             }
@@ -91,9 +103,9 @@ void create_screen_intro() {
 void tick_screen_intro() {
 }
 
-void create_screen_main() {
+void create_screen_dashboard() {
     lv_obj_t *obj = lv_obj_create(0);
-    objects.main = obj;
+    objects.dashboard = obj;
     lv_obj_set_pos(obj, 0, 0);
     lv_obj_set_size(obj, 1024, 600);
     {
@@ -104,24 +116,24 @@ void create_screen_main() {
             objects.background_1 = obj;
             lv_obj_set_pos(obj, -1, 0);
             lv_obj_set_size(obj, LV_SIZE_CONTENT, LV_SIZE_CONTENT);
-            lv_image_set_src(obj, &img_bluewhitegrainy);
-            lv_image_set_scale(obj, 190);
+            lv_image_set_src(obj, &img_bg);
+            lv_image_set_scale(obj, 230);
             lv_image_set_rotation(obj, 900);
-            lv_obj_set_style_height(obj, 480, LV_PART_MAIN | LV_STATE_DEFAULT);
-            lv_obj_set_style_width(obj, 800, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_height(obj, 600, LV_PART_MAIN | LV_STATE_DEFAULT);
+            lv_obj_set_style_width(obj, 1024, LV_PART_MAIN | LV_STATE_DEFAULT);
         }
     }
     
-    tick_screen_main();
+    tick_screen_dashboard();
 }
 
-void tick_screen_main() {
+void tick_screen_dashboard() {
 }
 
 typedef void (*tick_screen_func_t)();
 tick_screen_func_t tick_screen_funcs[] = {
     tick_screen_intro,
-    tick_screen_main,
+    tick_screen_dashboard,
 };
 void tick_screen(int screen_index) {
     if (screen_index >= 0 && screen_index < 2) {
@@ -226,5 +238,5 @@ void create_screens() {
     // Initialize screens
     // Create screens
     create_screen_intro();
-    create_screen_main();
+    create_screen_dashboard();
 }
