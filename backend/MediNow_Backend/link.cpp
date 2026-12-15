@@ -102,8 +102,8 @@ static void poll(line_reader_t *r)
 void link_begin(void)
 {
     Serial.begin(115200);
-#if ARDUINO_USB_CDC_ON_BOOT
-    /* Don't stall the motors when no Serial Monitor is open. */
+#if ARDUINO_USB_CDC_ON_BOOT && ARDUINO_USB_MODE == 1
+    /* USB port (HW CDC): don't stall the motors when no Serial Monitor is open. */
     Serial.setTxTimeoutMs(0);
 #endif
     Serial1.begin(LINK_BAUD, SERIAL_8N1, LINK_RX_PIN, LINK_TX_PIN);

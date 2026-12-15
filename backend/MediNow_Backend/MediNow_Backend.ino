@@ -21,7 +21,11 @@ static void status_led(uint8_t r, uint8_t g, uint8_t b)
     uint32_t rgb = ((uint32_t)r << 16) | ((uint32_t)g << 8) | b;
     if (rgb == last) return;          /* only write on change */
     last = rgb;
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
     rgbLedWrite(STATUS_LED_PIN, r, g, b);
+#else
+    neopixelWrite(STATUS_LED_PIN, r, g, b);   /* esp32 board package 2.x */
+#endif
 #else
     (void)r; (void)g; (void)b;
 #endif
