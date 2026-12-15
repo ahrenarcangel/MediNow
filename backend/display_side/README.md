@@ -33,8 +33,9 @@ extern "C" void ui_on_dispense_request(int product, int quantity)
 void setup()
 {
     Serial.begin(115200);
-    medinow_link_begin();                       // add, before the display init
-    ...
+    ...                                         // display + ui_init() unchanged
+    Serial.println("MediNow UI started");
+    medinow_link_begin();                       // add, at the END of setup()
 }
 ```
 

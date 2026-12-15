@@ -142,7 +142,7 @@ void medinow_link_begin(void)
 {
     Serial1.begin(LINK_BAUD, SERIAL_8N1, LINK_RX_PIN, LINK_TX_PIN);
     /* Core 0: the LVGL task runs on core 1. */
-    xTaskCreatePinnedToCore(reader_task, "medinow_link", 4096, NULL, 3, NULL, 0);
+    xTaskCreatePinnedToCore(reader_task, "medinow_link", 6144, NULL, 3, NULL, 0);
     Serial1.print("PING\n");
 }
 
