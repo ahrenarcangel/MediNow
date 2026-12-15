@@ -19,10 +19,10 @@
 #define M1_IN3             6
 #define M1_IN4             7
 
-#define M2_IN1             10
-#define M2_IN2             11
-#define M2_IN3             12
-#define M2_IN4             13
+#define M2_IN1             9
+#define M2_IN2             10
+#define M2_IN3             11
+#define M2_IN4             12
 
 /* 28BYJ-48 in half-step mode: 4096 steps per output-shaft revolution. */
 #define STEPS_PER_REV      4096

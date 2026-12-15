@@ -22,7 +22,7 @@ backend/
 | N16R8 pin | Connects to |
 |---|---|
 | GPIO 4, 5, 6, 7 | Motor 1 ULN2003 IN1, IN2, IN3, IN4 |
-| GPIO 10, 11, 12, 13 | Motor 2 ULN2003 IN1, IN2, IN3, IN4 |
+| GPIO 9, 10, 11, 12 | Motor 2 ULN2003 IN1, IN2, IN3, IN4 |
 | GPIO 8 | DHT22 **S** (data) |
 | 3V3 | DHT22 **+** (VCC) |
 | GND | DHT22 **−** (GND) |
