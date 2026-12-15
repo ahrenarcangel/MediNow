@@ -5,7 +5,7 @@
 #include "env_sensor.h"
 #include "link.h"
 
-static DHT s_dht(DHT_PIN, DHT22);
+static DHT s_dht(DHT_PIN, DHT_TYPE);
 
 static float    s_temp = NAN, s_hum = NAN;
 static uint8_t  s_fails;
@@ -43,7 +43,9 @@ void env_update(bool allow_read)
         s_last_read = now;
         float t = s_dht.readTemperature(false /*Celsius*/, true /*force a new read*/);
         float h = s_dht.readHumidity();        /* uses the same read */
-        if (isnan(t) || isnan(h)) {
+        /* A bad read can return garbage instead of NAN: reject values no DHT can report. */
+        bool bad = isnan(t) || isnan(h) || t < -40.0f || t > 80.0f || h < 0.0f || h > 100.0f;
+        if (bad) {
             if (s_fails < 255) s_fails++;
             if (s_fails >= ENV_FAIL_LIMIT) {
                 s_temp = s_hum = NAN;

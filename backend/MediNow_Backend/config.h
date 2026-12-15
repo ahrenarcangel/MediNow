@@ -45,10 +45,12 @@ static const int8_t PRODUCT_MOTOR[PRODUCT_COUNT] = { 0, 1, -1, -1 };
 #define MAX_QTY_PER_JOB    99        /* same limit as the UI keypad */
 #define JOB_QUEUE_LEN      8
 
-/* --------------------------------------------------------------- DHT22
- * Module pins: S (data) -> GPIO 8, + -> 3.3 V, - -> GND. */
+/* ------------------------------------------------------- DHT11 / DHT22
+ * Module pins: S (data) -> GPIO 8, + -> 3.3 V, - -> GND.
+ * DHT11 = blue housing, DHT22 (AM2302) = white housing. */
 #define DHT_PIN            8
-#define DHT_READ_MS        2500      /* DHT22 allows one read every 2 s */
+#define DHT_TYPE           DHT11
+#define DHT_READ_MS        2500      /* DHT allows one read every 1-2 s */
 #define ENV_REPORT_MS      5000      /* send ENV this often */
 #define ENV_FAIL_LIMIT     3         /* failed reads in a row before ERR ENV SENSOR */
 #define TEMP_MAX_C         30.0f     /* storage limits: above these, WARN ENV */
