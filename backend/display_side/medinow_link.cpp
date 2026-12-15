@@ -16,8 +16,8 @@
 /* UART to the backend. 7B UART header: check the pin labels against the
  * Waveshare ESP32-S3-Touch-LCD-7B wiki. 43/44 are free when
  * "USB CDC On Boot" is Enabled (Serial then uses the native USB port). */
-#define LINK_TX_PIN         43      /* -> backend RX (GPIO 16) */
-#define LINK_RX_PIN         44      /* <- backend TX (GPIO 17) */
+#define LINK_TX_PIN         43      /* -> backend RX (GPIO 17) */
+#define LINK_RX_PIN         44      /* <- backend TX (GPIO 18) */
 #define LINK_BAUD           115200
 /* No message from the backend for this long while dispensing = failure.
  * One item takes about 8 s with the default settings. */

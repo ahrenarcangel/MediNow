@@ -26,8 +26,8 @@ backend/
 | GPIO 8 | DHT11 (blue) or DHT22 (white) **S** (data). Set `DHT_TYPE` in config.h |
 | 3V3 | DHT22 **+** (VCC) |
 | GND | DHT22 **−** (GND) |
-| GPIO 16 (RX) | 7B display **TX** |
-| GPIO 17 (TX) | 7B display **RX** |
+| GPIO 17 (RX) | 7B display **TX** |
+| GPIO 18 (TX) | 7B display **RX** |
 | GND | 7B display GND |
 | (optional) GPIO 48 | on-board RGB status LED (GPIO 38 on DevKitC-1 v1.1; change `STATUS_LED_PIN`) |
 
@@ -37,7 +37,7 @@ Power:
 - The DHT22 runs on 3.3 V. If you use a bare sensor rather than a 3-pin module, add a 10 kΩ pull-up from data to 3.3 V.
 - TX and RX cross over: backend TX → display RX, backend RX ← display TX.
 
-Use these pins rather than the **TX/RX pins beside GND**. Those are UART0 (GPIO 43/44), which the board's USB-UART "COM" port uses for uploads and boot messages. GPIO 16/17 on UART1 keep the display link separate from uploading and debugging.
+Use these pins rather than the **TX/RX pins beside GND**. Those are UART0 (GPIO 43/44), which the board's USB-UART "COM" port uses for uploads and boot messages. GPIO 17/18 on UART1 keep the display link separate from uploading and debugging.
 
 ## Arduino IDE setup
 

@@ -10,8 +10,8 @@ Copy `medinow_link.h` and `medinow_link.cpp` next to `MediNow_7B.ino`.
 
 | 7B display | Backend N16R8 |
 |---|---|
-| UART TX (`LINK_TX_PIN`, default GPIO 43) | GPIO 16 (RX) |
-| UART RX (`LINK_RX_PIN`, default GPIO 44) | GPIO 17 (TX) |
+| UART TX (`LINK_TX_PIN`, default GPIO 43) | GPIO 17 (RX) |
+| UART RX (`LINK_RX_PIN`, default GPIO 44) | GPIO 18 (TX) |
 | GND | GND |
 
 Check the 7B's UART header labels against the Waveshare wiki and change `LINK_TX_PIN` / `LINK_RX_PIN` at the top of `medinow_link.cpp` if they differ. GPIO 43/44 are free only when **USB CDC On Boot = Enabled** (the MediNow_7B README already asks for that), because `Serial` then uses the native USB port. The RGB panel uses most other GPIOs.

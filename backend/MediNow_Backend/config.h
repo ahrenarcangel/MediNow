@@ -59,8 +59,8 @@ static const int8_t PRODUCT_MOTOR[PRODUCT_COUNT] = { 0, 1, -1, -1 };
 /* ------------------------------------------------- link to the 7B display
  * UART1, 115200 8N1. Cross the wires: our TX -> display RX, our RX <- display TX. */
 #define LINK_BAUD          115200
-#define LINK_RX_PIN        16
-#define LINK_TX_PIN        17
+#define LINK_RX_PIN        17
+#define LINK_TX_PIN        18
 #define LINK_LINE_MAX      64
 
 /* ---------------------------------------------------------- status LED
