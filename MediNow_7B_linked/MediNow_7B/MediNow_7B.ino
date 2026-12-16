@@ -10,20 +10,6 @@
 #include "src/ui/ui.h"
 #include "medinow_link.h"                      // add
 
-extern "C" void ui_on_dispense_request(int product, int quantity)
-{
-    Serial.printf("Dispense request: product=%d quantity=%d\n", product, quantity);
-    medinow_link_send_dispense(product, quantity);   // add
-}
-
-void setup()
-{
-    Serial.begin(115200);
-    ...                                         // display + ui_init() unchanged
-    Serial.println("MediNow UI started");
-    medinow_link_begin();                       // add, at the END of setup()
-}
-
 /* ---- Hardware hooks called by the UI (they run in the LVGL task) ---- */
 extern "C" void ui_on_dispense_request(int product, int quantity)
 {
